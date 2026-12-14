@@ -36,7 +36,7 @@ function etiquette(periode, pas) {
 
 // ---------- graphiques ----------
 const graphes = {};
-function options({ unite = '', zero = false } = {}) {
+function options({ unite = '', zero = false, maxMin } = {}) {
   const texte = css('--text-secondary');
   const grille = css('--grille');
   return {
@@ -51,7 +51,8 @@ function options({ unite = '', zero = false } = {}) {
     scales: {
       x: { ticks: { color: texte, maxRotation: 0, autoSkipPadding: 18 }, grid: { display: false } },
       y: {
-        beginAtZero: zero, ticks: { color: texte, callback: v => `${nf0.format(v)}${unite}` },
+        beginAtZero: zero, suggestedMax: maxMin,
+        ticks: { color: texte, callback: v => `${Number.isInteger(v) ? nf0.format(v) : nf1.format(v)}${unite}` },
         grid: { color: grille }, border: { display: false },
       },
     },
@@ -77,6 +78,7 @@ document.querySelectorAll('.onglets button').forEach(b => b.addEventListener('cl
   ongletCourant = b.dataset.onglet;
   document.querySelectorAll('.onglets button').forEach(x => x.setAttribute('aria-selected', x === b));
   document.querySelectorAll('.onglet').forEach(s => { s.hidden = s.id !== `onglet-${ongletCourant}`; });
+  history.replaceState(null, '', ongletCourant === 'mesures' ? location.pathname : `#${ongletCourant}`);
   if (chargeurs[ongletCourant] && !chargeurs[ongletCourant].fait) { chargeurs[ongletCourant].fait = true; chargeurs[ongletCourant](); }
 }));
 
@@ -232,7 +234,7 @@ chargeurs.prevision = async () => {
   const o = options({ unite: ' °C' });
   o.plugins.legend.display = false;
   dessiner('graphe-prev-temp', { type: 'line', data: { labels, datasets: [ligne('Température', p.map(l => num(l.temp_c)), css('--series-2'))] }, options: o });
-  const o2 = options({ unite: ' mm', zero: true });
+  const o2 = options({ unite: ' mm', zero: true, maxMin: 2 });
   o2.plugins.legend.display = false;
   dessiner('graphe-prev-pluie', { type: 'bar', data: { labels, datasets: [barres('Pluie', p.map(l => num(l.pluie_mm)), css('--series-1'))] }, options: o2 });
 };
@@ -242,6 +244,8 @@ chargeurs.prevision = async () => {
   try {
     await chargerResume();
     await chargerMesures();
+    const demande = location.hash.slice(1);
+    if (demande) document.querySelector(`.onglets button[data-onglet="${CSS.escape(demande)}"]`)?.click();
   } catch (e) {
     $('#tuiles-resume').innerHTML = `<p class="erreur">Impossible de charger les données : ${e.message}</p>`;
   }
