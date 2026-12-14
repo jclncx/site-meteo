@@ -50,8 +50,9 @@ export function convertir(donnees, stationId) {
   for (const modele of MODELES) {
     for (const j of ECHEANCES) {
       h.time.forEach((t, i) => {
-        // Une prévision émise j jours avant l'heure prévue ne peut pas encore exister si cette émission est dans le futur.
-        if (Date.parse(`${t}:00Z`) - j * 86400000 > Date.now()) return;
+        // Pour j >= 1, la prévision « émise j jours avant » n'existe que si ce moment d'émission est passé
+        // (avec 3 h de marge pour la publication du run). Le run le plus récent (j = 0) couvre aussi le futur.
+        if (j >= 1 && Date.parse(`${t}:00Z`) - j * 86400000 > Date.now() - 3 * 3600000) return;
         const l = { station_id: stationId, modele, valide_ts: `${t}:00Z`, echeance_j: j };
         let rempli = false;
         for (const [v, col] of Object.entries(VARIABLES)) {

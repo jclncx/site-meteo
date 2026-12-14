@@ -4,10 +4,16 @@
   "type": "module",
   "scripts": {
     "db:schema": "node scripts/apply-schema.mjs",
-    "import:weathercloud": "node scripts/import-weathercloud.mjs"
+    "import:weathercloud": "node scripts/import-weathercloud.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "build": "vite build"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "chart.js": "^4.6.3",
     "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
   }
 }

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Météo locale : mesures de la station et prévisions AROME</title>
+  <meta name="description" content="Mesures de ma station météo depuis 2020 et comparaison avec les prévisions AROME de Météo-France.">
+  <script type="module" crossorigin src="/assets/index-M_wZoalv.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CI5R1Dgq.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <h1>Météo locale</h1>
+      <p class="sous-titre">Station Bresser 5-en-1 · <span id="periode-donnees">…</span></p>
+      <nav class="onglets" role="tablist">
+        <button role="tab" aria-selected="true" data-onglet="mesures">Mesures</button>
+        <button role="tab" aria-selected="false" data-onglet="comparaison">Station vs AROME</button>
+        <button role="tab" aria-selected="false" data-onglet="prevision">Prévision 48 h</button>
+        <button role="tab" aria-selected="false" data-onglet="requete">Requête libre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteneur">
+    <!-- Mesures -->
+    <section id="onglet-mesures" class="onglet" role="tabpanel">
+      <div class="tuiles" id="tuiles-resume"></div>
+
+      <div class="filtres" aria-label="Filtres de période">
+        <div class="groupe-boutons" id="raccourcis">
+          <button data-jours="7">7 j</button>
+          <button data-jours="30">30 j</button>
+          <button data-jours="365" class="actif">1 an</button>
+          <button data-jours="tout">Tout</button>
+        </div>
+        <label>Du <input type="date" id="du"></label>
+        <label>au <input type="date" id="au"></label>
+        <label>Pas
+          <select id="pas">
+            <option value="auto">Auto</option>
+            <option value="heure">Heure</option>
+            <option value="jour">Jour</option>
+            <option value="semaine">Semaine</option>
+            <option value="mois">Mois</option>
+            <option value="annee">Année</option>
+          </select>
+        </label>
+      </div>
+
+      <article class="carte">
+        <h2>Températures</h2>
+        <p class="legende-carte" id="legende-temp"></p>
+        <div class="graphe"><canvas id="graphe-temp" aria-label="Températures minimales et maximales"></canvas></div>
+        <details><summary>Voir le tableau</summary><div class="tableau" id="tableau-mesures"></div></details>
+      </article>
+
+      <article class="carte">
+        <h2>Précipitations</h2>
+        <p class="legende-carte" id="legende-pluie"></p>
+        <div class="graphe petit"><canvas id="graphe-pluie" aria-label="Cumul de précipitations"></canvas></div>
+      </article>
+    </section>
+
+    <!-- Comparaison -->
+    <section id="onglet-comparaison" class="onglet" role="tabpanel" hidden>
+      <p class="intro">Écart entre ce que prévoyait le modèle AROME de Météo-France au point de la station et ce que la station a mesuré.
+        Un écart négatif signifie qu'AROME prévoyait moins que la mesure.</p>
+      <div class="filtres">
+        <label>Modèle
+          <select id="modele">
+            <option value="meteofrance_arome_france_hd">AROME France HD (1,5 km)</option>
+            <option value="meteofrance_arome_france">AROME France (2,5 km)</option>
+          </select>
+        </label>
+        <label>Prévision
+          <select id="echeance">
+            <option value="0">Dernier run disponible</option>
+            <option value="1">Émise la veille</option>
+          </select>
+        </label>
+        <label>Du <input type="date" id="c-du"></label>
+        <label>au <input type="date" id="c-au"></label>
+      </div>
+      <div class="tuiles" id="tuiles-comparaison"></div>
+      <article class="carte">
+        <h2>Température maximale : prévue et mesurée</h2>
+        <div class="graphe"><canvas id="graphe-comp-tmax"></canvas></div>
+      </article>
+      <article class="carte">
+        <h2>Écart mensuel moyen (prévu − mesuré)</h2>
+        <p class="legende-carte">Une barre sous zéro : AROME a sous-estimé.</p>
+        <div class="graphe petit"><canvas id="graphe-comp-ecart"></canvas></div>
+      </article>
+    </section>
+
+    <!-- Prévision -->
+    <section id="onglet-prevision" class="onglet" role="tabpanel" hidden>
+      <p class="intro">Dernier run AROME France HD au point de la station, mis à jour toutes les 3 heures.</p>
+      <article class="carte">
+        <h2>Température</h2>
+        <div class="graphe"><canvas id="graphe-prev-temp"></canvas></div>
+      </article>
+      <article class="carte">
+        <h2>Pluie par heure</h2>
+        <div class="graphe petit"><canvas id="graphe-prev-pluie"></canvas></div>
+      </article>
+    </section>
+
+    <!-- Requête libre -->
+    <section id="onglet-requete" class="onglet" role="tabpanel" hidden>
+      <article class="carte">
+        <h2>Posez une question sur les données</h2>
+        <p>Bientôt : tapez une question en français, par exemple « combien de jours au-dessus de 35 °C en 2025 ? ».</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="conteneur pied">
+    Prévisions : Météo-France AROME via <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0).
+  </footer>
+
+</body>
+</html>
