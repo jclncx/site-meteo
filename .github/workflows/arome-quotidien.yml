@@ -1,8 +1,8 @@
-name: Prévisions AROME quotidiennes
+name: Prévisions AROME (toutes les 3 h)
 
 on:
   schedule:
-    - cron: '30 5 * * *'   # tous les jours à 05:30 UTC
+    - cron: '30 2-23/3 * * *'   # toutes les 3 h (02:30, 05:30... UTC), ~2 h 30 après chaque run AROME
   workflow_dispatch: {}     # lancement manuel possible depuis l'onglet Actions
 
 jobs:

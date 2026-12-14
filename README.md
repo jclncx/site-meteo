@@ -40,7 +40,7 @@ Source : [Open-Meteo](https://open-meteo.com/) (modèles Météo-France AROME Fr
 au point de la station), API « previous runs » qui garde aussi la prévision émise la veille
 (`echeance_j = 1`). Usage gratuit non commercial, sans clé.
 
-Une action GitHub (`.github/workflows/arome-quotidien.yml`) lance la récupération chaque jour à 05:30 UTC.
+Une action GitHub (`.github/workflows/arome-quotidien.yml`) lance la récupération toutes les 3 heures (02:30, 05:30, 08:30... UTC).
 Elle a besoin du secret de dépôt `DATABASE_URL` (chaîne de connexion Neon).
 
 Vues de comparaison : `comparaison_horaire` (température heure par heure) et
