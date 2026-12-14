@@ -1,0 +1,13 @@
+{
+  "name": "site-meteo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:schema": "node scripts/apply-schema.mjs",
+    "import:weathercloud": "node scripts/import-weathercloud.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "pg": "^8.13.0"
+  }
+}

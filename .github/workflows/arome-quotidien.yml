@@ -1,0 +1,21 @@
+name: Prévisions AROME quotidiennes
+
+on:
+  schedule:
+    - cron: '30 5 * * *'   # tous les jours à 05:30 UTC
+  workflow_dispatch: {}     # lancement manuel possible depuis l'onglet Actions
+
+jobs:
+  arome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fetch-arome.mjs --station jc2
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
